@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e0e13">
+  <meta name="description" content="Vendora Live is bringing shopping to life. Discover Nigerian vendors, see products live, and shop together. Coming soon.">
+  <meta property="og:title" content="Vendora Live — Shopping, live">
+  <meta property="og:description" content="Meet your next favourite vendors. Vendora Live is coming soon.">
+  <meta property="og:type" content="website">
+  <title>Vendora Live — Coming soon</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #ffffff;
+      --muted: #a2a2b2;
+      --night: #0e0e13;
+      --panel: #1a1a22;
+      --line: #ffffff1b;
+      --pink: #ff3b6b;
+      --green: #19c37d;
+      --serif: Georgia, "Times New Roman", serif;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--night);
+      color: var(--ink);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { min-width: 320px; scroll-behavior: smooth; }
+    body { min-width: 320px; margin: 0; background: var(--night); }
+    a { color: inherit; }
+    .page { min-height: 100svh; overflow: hidden; position: relative; }
+    .page::before {
+      content: ""; position: absolute; width: 660px; height: 660px; top: -370px; left: 42%;
+      border-radius: 50%; background: #ff3b6b12; filter: blur(7px); pointer-events: none;
+    }
+    .ambient-words {
+      position: absolute; z-index: 0; inset: 0; display: flex; flex-direction: column;
+      justify-content: center; gap: clamp(25px, 7vh, 76px); overflow: hidden;
+      pointer-events: none; user-select: none; color: #ffffff; opacity: .045;
+      mask-image: linear-gradient(transparent, #000 17%, #000 83%, transparent);
+    }
+    .marquee { display: flex; width: max-content; white-space: nowrap; will-change: transform; animation: marquee-left 46s linear infinite; }
+    .marquee.reverse { animation-name: marquee-right; animation-duration: 54s; }
+    .marquee span { display: inline-flex; align-items: center; gap: .28em; padding-right: .28em; font-size: clamp(72px, 12.5vw, 190px); line-height: .82; font-weight: 900; letter-spacing: -.075em; }
+    .marquee i { color: var(--pink); font-style: normal; font-size: .56em; }
+    @keyframes marquee-left { to { transform: translateX(-50%); } }
+    @keyframes marquee-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; position: relative; z-index: 1; }
+    .nav { height: 86px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 760; letter-spacing: -.055em; font-size: 21px; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; color: #fff; background: var(--pink); }
+    .brand-mark svg { width: 21px; height: 21px; }
+    .nav-note { color: var(--muted); font-size: 13px; }
+    .nav-note span { color: var(--green); margin-right: 8px; }
+    main { display: grid; grid-template-columns: 1.03fr .97fr; align-items: center; gap: clamp(32px, 7vw, 100px); padding: clamp(58px, 9vw, 112px) 0 84px; }
+    .eyebrow { color: var(--pink); display: flex; align-items: center; gap: 10px; text-transform: uppercase; letter-spacing: .16em; font-size: 11px; font-weight: 800; }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: currentColor; }
+    h1 { max-width: 630px; font-size: clamp(54px, 7vw, 90px); line-height: .99; letter-spacing: -.075em; margin: 23px 0 25px; font-weight: 690; }
+    h1 em { color: var(--pink); font-family: var(--serif); font-weight: 400; letter-spacing: -.08em; }
+    .intro { color: #d2d2dc; font-size: clamp(16px, 1.55vw, 18px); line-height: 1.72; max-width: 505px; margin: 0; }
+    .launch-row { display: flex; align-items: center; gap: 14px; margin-top: 34px; }
+    .launch-button { display: inline-flex; align-items: center; gap: 12px; padding: 14px 19px; border-radius: 10px; background: var(--pink); color: #fff; font-size: 14px; font-weight: 780; text-decoration: none; transition: transform .2s, background .2s; }
+    .launch-button:hover { transform: translateY(-2px); background: #ff5a80; }
+    .launch-button svg { width: 16px; height: 16px; }
+    .launch-caption { color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .values { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 42px; color: #d9dbd4; font-size: 12px; }
+    .values span { display: inline-flex; align-items: center; gap: 8px; }
+    .values b { color: var(--green); font-size: 14px; }
+    .stage { min-height: 490px; display: grid; place-items: center; position: relative; }
+    .orb { position: absolute; width: min(420px, 86vw); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #ff3b6b2c, #ff3b6b0c 48%, transparent 72%); border: 1px solid #ff3b6b18; }
+    .phone { width: 256px; height: 454px; z-index: 2; position: relative; border-radius: 31px; padding: 9px; background: linear-gradient(145deg, #474752, #202029 30%, #09090d); border: 1px solid #ffffff31; box-shadow: 0 40px 90px #0009, 0 0 60px #ff3b6b12; transform: rotate(5deg); }
+    .phone-inner { height: 100%; border-radius: 24px; overflow: hidden; position: relative; background: linear-gradient(155deg, #26433a 0%, #3c6250 40%, #c06b46 100%); }
+    .phone-inner::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #08110c9c, transparent 35%, transparent 49%, #0c100de8 100%); z-index: 1; }
+    .phone-top { height: 42px; padding: 12px 14px 0; display: flex; justify-content: space-between; color: white; font-size: 9px; position: relative; z-index: 2; }
+    .live-pill { background: var(--pink); border-radius: 6px; padding: 4px 7px; font-size: 8px; font-weight: 900; letter-spacing: .05em; }
+    .person { position: absolute; inset: 52px 0 98px; display: flex; align-items: center; justify-content: center; }
+    .person img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
+    .product-float { z-index: 2; position: absolute; right: -46px; bottom: 94px; width: 140px; padding: 11px; background: #1a1a22; color: #fff; border: 1px solid #ffffff20; border-radius: 12px; box-shadow: 0 16px 32px #0005; transform: rotate(-4deg); }
+    .product-icon { height: 63px; border-radius: 7px; display: grid; place-items: center; background: linear-gradient(145deg, #ff3b6b44, #19c37d44); font-size: 32px; }
+    .product-float strong { display: block; font-size: 10px; margin-top: 9px; }
+    .product-float small { display: block; margin-top: 3px; color: #686b62; font-size: 9px; }
+    .host-tag { position: absolute; left: 14px; top: 54px; z-index: 2; display: flex; align-items: center; gap: 8px; color: white; font-size: 9px; }
+    .host-avatar { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 50%; background: #e8a47e; border: 1px solid #fff8; font-size: 14px; }
+    .host-tag small { color: #ffffffb8; display: block; margin-top: 2px; font-size: 7px; }
+    .chat-bubble { position: absolute; left: 13px; bottom: 88px; z-index: 2; background: #0e0e13d9; padding: 7px 9px; border: 1px solid #ffffff20; border-radius: 10px; color: #fff; font-size: 8px; }
+    .pinned { position: absolute; z-index: 2; bottom: 12px; left: 10px; right: 10px; background: #1a1a22; color: #fff; border: 1px solid #ffffff22; border-radius: 11px; padding: 10px; display: flex; align-items: center; gap: 8px; }
+    .pin-icon { width: 30px; height: 30px; flex: none; border-radius: 7px; display: grid; place-items: center; background: #2b2b37; }
+    .pin-copy { min-width: 0; flex: 1; }
+    .pin-copy strong { display: block; font-size: 8px; white-space: nowrap; }
+    .pin-copy small { display: block; color: var(--muted); margin-top: 3px; font-size: 7px; }
+    .pin-arrow { color: var(--green); font-size: 15px; }
+    .float-note { position: absolute; z-index: 3; padding: 11px 14px; border: 1px solid #ffffff22; border-radius: 10px; background: #1b1e18ed; box-shadow: 0 12px 36px #0005; font-size: 11px; }
+    .float-note b { color: var(--green); margin-right: 5px; }
+    .note-top { top: 73px; right: -12px; transform: rotate(3deg); }
+    .note-bottom { bottom: 57px; left: -12px; transform: rotate(-3deg); }
+    .ticker { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); }
+    .ticker article { padding: 21px 24px 23px 0; }
+    .ticker article + article { border-left: 1px solid var(--line); padding-left: 24px; }
+    .ticker h2 { font-size: 14px; letter-spacing: -.02em; margin: 0 0 7px; }
+    .ticker p { color: var(--muted); font-size: 12px; line-height: 1.55; margin: 0; max-width: 260px; }
+    footer { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: #858a7e; font-size: 11px; }
+    footer strong { color: #d9dbd4; }
+    .footer-right { display: inline-flex; align-items: center; gap: 8px; }
+    .footer-right i { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+    @media (max-width: 820px) {
+      .wrap { width: min(620px, calc(100% - 40px)); }
+      .nav { height: 72px; }
+      main { grid-template-columns: 1fr; gap: 25px; padding: 62px 0 55px; }
+      .copy { text-align: center; }
+      .eyebrow { justify-content: center; }
+      h1, .intro { margin-inline: auto; }
+      .launch-row { justify-content: center; }
+      .values { justify-content: center; margin-top: 29px; }
+      .stage { min-height: 450px; }
+      .phone { transform: rotate(3deg) scale(.92); }
+      .note-top { right: max(0px, calc((100% - 440px) / 2)); }
+      .note-bottom { left: max(0px, calc((100% - 440px) / 2)); }
+      .ticker article { padding-right: 14px; }
+      .ticker article + article { padding-left: 14px; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: calc(100% - 36px); }
+      .nav-note { font-size: 11px; }
+      .brand { font-size: 19px; }
+      main { padding-top: 51px; }
+      h1 { font-size: clamp(52px, 15vw, 72px); }
+      .intro { font-size: 15px; }
+      .launch-row { flex-direction: column; gap: 10px; margin-top: 27px; }
+      .values { gap: 10px 15px; font-size: 11px; }
+      .stage { min-height: 405px; margin-inline: -8px; }
+      .phone { transform: rotate(3deg) scale(.82); }
+      .note-top { top: 28px; right: 0; }
+      .note-bottom { bottom: 29px; left: 0; }
+      .ticker { grid-template-columns: 1fr; }
+      .ticker article, .ticker article + article { padding: 16px 0; border-left: 0; }
+      .ticker article + article { border-top: 1px solid var(--line); }
+      .ticker p { max-width: none; }
+      footer { align-items: flex-start; flex-direction: column; justify-content: center; gap: 8px; padding: 21px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } .marquee { animation: none; transform: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="ambient-words" aria-hidden="true">
+      <div class="marquee"><span>COMING SOON <i>✳</i> COMING SOON <i>✳</i> COMING SOON <i>✳</i> COMING SOON <i>✳</i></span><span>COMING SOON <i>✳</i> COMING SOON <i>✳</i> COMING SOON <i>✳</i> COMING SOON <i>✳</i></span></div>
+      <div class="marquee reverse"><span>VENDORA LIVE <i>✳</i> VENDORA LIVE <i>✳</i> VENDORA LIVE <i>✳</i> VENDORA LIVE <i>✳</i></span><span>VENDORA LIVE <i>✳</i> VENDORA LIVE <i>✳</i> VENDORA LIVE <i>✳</i> VENDORA LIVE <i>✳</i></span></div>
+    </div>
+    <div class="wrap">
+      <header class="nav">
+        <a class="brand" href="#top" aria-label="Vendora Live home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5 12 4l8 3.5v9L12 20l-8-3.5v-9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 10 6 2-6 2v-4Z" fill="currentColor"/></svg></span>
+          <span>vendora<span style="color:var(--pink)">live</span></span>
+        </a>
+        <div class="nav-note"><span>●</span>Made for the way we shop</div>
+      </header>
+
+      <main id="top">
+        <section class="copy" aria-labelledby="headline">
+          <div class="eyebrow">A new way to shop is almost here</div>
+          <h1 id="headline">Good finds.<br><em>Live moments.</em></h1>
+          <p class="intro">Meet the people behind the products. Discover great finds, ask questions in real time, and shop alongside a community that gets it.</p>
+          <div class="launch-row">
+            <a class="launch-button" href="#coming-together">A little more about us <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <span class="launch-caption">We’re getting ready.<br>See you soon.</span>
+          </div>
+          <div class="values" aria-label="Coming soon highlights">
+            <span><b>✳</b> Shop Nigerian vendors</span>
+            <span><b>✳</b> See it live</span>
+            <span><b>✳</b> Find your next favourite</span>
+          </div>
+        </section>
+
+        <section class="stage" aria-label="Illustration of live shopping on Vendora Live">
+          <div class="orb" aria-hidden="true"></div>
+          <div class="phone" aria-hidden="true">
+            <div class="phone-inner">
+              <div class="phone-top"><span>9:41</span><span>● ● ●</span></div>
+              <div class="host-tag"><span class="host-avatar">A</span><span><strong>Amaka’s Finds</strong><small>Style, made personal</small></span></div>
+              <span class="live-pill" style="position:absolute;right:13px;top:54px;z-index:2">LIVE</span>
+              <div class="person"><img src="/assets/vendor-live-photo.jpg" alt=""></div>
+              <div class="chat-bubble">“Can you show the other colour?” 💚</div>
+              <div class="pinned"><span class="pin-icon">🧵</span><span class="pin-copy"><strong>Hand-dyed Adire set</strong><small>See product · Ask a question</small></span><span class="pin-arrow">↗</span></div>
+            </div>
+          </div>
+          <div class="product-float" aria-hidden="true"><div class="product-icon">🧵</div><strong>Made with a story</strong><small>Meet the maker, live</small></div>
+          <div class="float-note note-top"><b>✳</b> Discover something different</div>
+          <div class="float-note note-bottom"><b>↗</b> From local vendors, with love</div>
+        </section>
+      </main>
+
+      <section class="ticker" id="coming-together" aria-label="About Vendora Live">
+        <article><h2>More than a product page</h2><p>Watch a live, ask what you want to know, and get to know the person selling.</p></article>
+        <article><h2>Made for real connection</h2><p>Shopping should feel social, helpful, and full of those “I found it” moments.</p></article>
+        <article><h2>Rooted in local talent</h2><p>We’re making room for Nigerian vendors to show what they do best.</p></article>
+      </section>
+
+      <footer><span>© 2026 <strong>Vendora Live</strong>. A good find is just the beginning.</span><span class="footer-right"><i></i> Coming soon</span></footer>
+    </div>
+  </div>
+</body>
+</html>
