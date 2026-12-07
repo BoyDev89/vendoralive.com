@@ -3,5 +3,5 @@
   "framework": null,
   "installCommand": "",
   "buildCommand": "echo Static landing page is ready",
-  "outputDirectory": "landing"
+  "outputDirectory": "public"
 }
